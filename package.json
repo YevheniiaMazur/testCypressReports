@@ -5,6 +5,7 @@
     "merge-reports": "mochawesome-merge cypress/output/reports/split/*.json -o cypress/output/reports/finalreport/mochawesome-grouped.json",
     "prepare-report-assets": "node cypress/support/scripts/prepare-mochawesome-assets.js",
     "cleanup-report-assets": "node cypress/support/scripts/cleanup-report-assets.js",
+    "generate-report-only-marge": "marge cypress/output/reports/finalreport/mochawesome-grouped.json --reportDir cypress/output/reports/finalreport --inline",
     "generate-report": "npm run prepare-report-assets && marge cypress/output/reports/finalreport/mochawesome-grouped.json --reportDir cypress/output/reports/finalreport --inline && npm run cleanup-report-assets"
   },
   "devDependencies": {

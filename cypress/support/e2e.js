@@ -51,18 +51,15 @@ Cypress.on('test:after:run', (test, runnable) => {
 
     const fullTitle = titlePath.join(' -- ');
 
-    const baseFailed = `${fullTitle} (failed)`;
-    const attempts = ['1'];
+    // Cypress names failed screenshots as "<full title> (failed).png"
+    // (retry attempts use " (failed) (Attempt N)" )
+    const originalName = `${fullTitle} (failed).png`;
+    const safeName = sanitizeFilename(originalName);
 
     // --- Screenshots: sanitize full filename ---
-    attempts.forEach((suffix) => {
-        const originalName = `${baseFailed}${suffix}.png`;   // full name, like Cypress
-        const safeName = sanitizeFilename(originalName);     // our renamed file
-
-        addContext({ test }, {
-            title: 'Screenshot',
-            value: `${screenshotsBase}/${safeName}`,
-        });
+    addContext({ test }, {
+        title: 'Screenshot',
+        value: `${screenshotsBase}/${safeName}`,
     });
 
     // --- Video: keep original name, no renaming ---
