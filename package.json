@@ -1,5 +1,18 @@
 {
+  "scripts": {
+    "cy:open": "cypress open",
+    "cy:run": "cypress run",
+    "merge-reports": "mochawesome-merge cypress/output/reports/split/*.json -o cypress/output/reports/finalreport/mochawesome-grouped.json",
+    "prepare-report-assets": "node cypress/support/scripts/prepare-mochawesome-assets.js",
+    "cleanup-report-assets": "node cypress/support/scripts/cleanup-report-assets.js",
+    "generate-report": "npm run prepare-report-assets && marge cypress/output/reports/finalreport/mochawesome-grouped.json --reportDir cypress/output/reports/finalreport --inline && npm run cleanup-report-assets"
+  },
   "devDependencies": {
-    "cypress": "^15.10.0"
+    "cypress": "^15.10.0",
+    "fs-extra": "^11.3.3",
+    "mochawesome": "^7.1.4",
+    "mochawesome-merge": "^5.1.1",
+    "mochawesome-report-generator": "^6.3.2",
+    "path": "^0.12.7"
   }
 }
